@@ -20,6 +20,17 @@ resource "hcloud_firewall" "dpsrv" {
     ]
   }
 
+  # k3s flannel VXLAN (pod network between nodes)
+  rule {
+    direction = "in"
+    protocol  = "udp"
+    port      = "8472"
+    source_ips = [
+      "0.0.0.0/0",
+      "::/0"
+    ]
+  }
+
   rule {
     direction = "in"
     protocol  = "tcp"

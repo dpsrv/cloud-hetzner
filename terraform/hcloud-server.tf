@@ -9,4 +9,9 @@ resource "hcloud_server" "dpsrv" {
   location     = data.hcloud_location.current.name
   ssh_keys     = [hcloud_ssh_key.dpsrv.id]
   firewall_ids = [hcloud_firewall.dpsrv.id]
+
+  # provider does not read location back into state, which forces a perpetual replace
+  lifecycle {
+    ignore_changes = [location]
+  }
 }
